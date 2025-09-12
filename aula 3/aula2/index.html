@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Minha primeira página</title>
+
+  <!-- CSS INTERNO (Atividade 4) -->
+  <style>
+    /* Atividade 4: estilos gerais */
+    body {
+      background-color: #f0f0f0; /* cor de fundo da página */
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      margin: 24px;
+      line-height: 1.4;
+    }
+
+    h1 {
+      color: green; /* títulos h1 em verde */
+    }
+
+    p {
+      color: #0a2a66; /* parágrafos em azul escuro */
+    }
+
+    /* Apenas estética do exemplo */
+    section { 
+      background: #fff; 
+      padding: 16px; 
+      margin: 16px 0; 
+      border-radius: 12px; 
+      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    }
+    section > h2 { margin-top: 0; }
+
+    /* Atividade 5: classes específicas de parágrafo */
+    .um   { color: red; }
+    .dois { color: blue; }
+    .tres { color: purple; }
+
+    /* Atividade 6: seletores por posição (escopados à seção #at6) */
+    #at6 p:first-of-type { color: gray; }           /* só o primeiro parágrafo */
+    #at6 p:nth-of-type(even) { color: orange; }     /* todos os pares (2º, 4º, ...) */
+    #at6 p:last-of-type { color: black; font-style: italic; } /* apenas o último */
+
+    /* Atividade 7: seletores descendentes (links dentro de) */
+    ul li a { color: green; }  /* links dentro de listas */
+    p a { color: red; }        /* links dentro de parágrafos */
+
+    /* Atividade 8: menu horizontal + pseudo-classes */
+    nav ul {
+      list-style: none;
+      padding: 0;
+      display: flex;         /* deixa em linha (horizontal) */
+      gap: 12px;
+    }
+    nav a {
+      display: inline-block;
+      padding: 8px 12px;
+      text-decoration: none;
+      border-radius: 8px;
+      background: #e9eef8;
+      color: #0a2a66;
+      transition: background .15s ease;
+    }
+    nav a:hover { background: #cfe0ff; } /* destaque ao passar o mouse */
+    nav a:visited { color: #6a37a2; }     /* cor do link visitado */
+  </style>
+</head>
+<body>
+
+  <!-- Atividade 1 -->
+  <section id="at1">
+    <h2>Atividade 1</h2>
+
+    <!-- h1 com texto pedido -->
+    <h1>Minha primeira página</h1>
+
+    <!-- parágrafo com breve apresentação -->
+    <p>Olá! Sou o Kauã, estudante de Engenharia de Software e apaixonado por desenvolvimento web.</p>
+
+    <!-- imagem por link externo (sempre inclua alt) -->
+    <img src="https://picsum.photos/600/300" alt="Imagem ilustrativa aleatória" />
+
+    <!-- link da universidade abrindo em nova aba -->
+    <p>
+      <a href="https://www.up.edu.br/" target="_blank" rel="noopener noreferrer">
+        Visitar site da minha universidade
+      </a>
+    </p>
+
+    <!-- O que lembrar:
+         - target="_blank" abre em outra aba
+         - rel="noopener noreferrer" é segurança/perf -->
+  </section>
+
+  <!-- Atividade 2: listas -->
+  <section id="at2">
+    <h2>Atividade 2</h2>
+
+    <h3>Filmes preferidos (lista ordenada)</h3>
+    <ol>
+      <li>Interestelar</li>
+      <li>O Senhor dos Anéis: A Sociedade do Anel</li>
+      <li>A Origem</li>
+    </ol>
+
+    <h3>Hobbies (lista não ordenada)</h3>
+    <ul>
+      <li>Academia</li>
+      <li>Programar mini-projetos</li>
+      <li>Jogos</li>
+    </ul>
+  </section>
+
+  <!-- Atividade 3: tabela -->
+  <section id="at3">
+    <h2>Atividade 3</h2>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Idade</th>
+          <th>Curso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Kauã</td>
+          <td>21</td>
+          <td>ADS</td>
+        </tr>
+        <tr>
+          <td>Larissa</td>
+          <td>20</td>
+          <td>ADS</td>
+        </tr>
+        <tr>
+          <td>João</td>
+          <td>22</td>
+          <td>Engenharia de Software</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Dica rápida:
+         - thead/tbody ajudam acessibilidade e estilo.
+         - dá pra estilizar com CSS em vez de atributos inline (border etc.). -->
+  </section>
+
+  <!-- Atividade 4 já feita no <style> (cores) -->
+
+  <!-- Atividade 5: classes .um, .dois, .tres -->
+  <section id="at5">
+    <h2>Atividade 5</h2>
+    <p class="um">Este parágrafo usa a classe <code>.um</code> (vermelho).</p>
+    <p class="dois">Este parágrafo usa a classe <code>.dois</code> (azul).</p>
+    <p class="tres">Este parágrafo usa a classe <code>.tres</code> (roxo).</p>
+  </section>
+
+  <!-- Atividade 6: seletores de posição -->
+  <section id="at6">
+    <h2>Atividade 6</h2>
+    <p>1º parágrafo (deve ficar cinza).</p>
+    <p>2º parágrafo (par → laranja).</p>
+    <p>3º parágrafo (sem regra especial).</p>
+    <p>4º parágrafo (par → laranja).</p>
+    <p>5º parágrafo (último → preto em itálico).</p>
+  </section>
+
+  <!-- Atividade 7: seletores descendentes -->
+  <section id="at7">
+    <h2>Atividade 7</h2>
+    <p>
+      Link dentro de parágrafo:
+      <a href="https://developer.mozilla.org/pt-BR/">MDN em PT-BR</a>
+      (fica vermelho por <code>p a</code>).
+    </p>
+
+    <ul>
+      <li><a href="https://www.w3.org/">W3C</a></li>
+      <li><a href="https://whatwg.org/">WHATWG</a></li>
+    </ul>
+    <!-- Os dois links acima ficam verdes por <code>ul li a</code>. -->
+  </section>
+
+  <!-- Atividade 8: menu com pseudo-classes -->
+  <section id="at8">
+    <h2>Atividade 8</h2>
+    <nav aria-label="Menu de exemplo">
+      <ul>
+        <li><a href="#at1">Início</a></li>
+        <li><a href="#at2">Listas</a></li>
+        <li><a href="#at3">Tabela</a></li>
+        <li><a href="#at5">Classes</a></li>
+        <li><a href="#at6">Seletores</a></li>
+      </ul>
+    </nav>
+    <p>
+      Passe o mouse nos links para ver <code>:hover</code> trocar o fundo.
+      Ao clicar e voltar, a cor do link visitado muda por <code>:visited</code>.
+    </p>
+  </section>
+
+</body>
+</html>
